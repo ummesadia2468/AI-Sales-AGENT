@@ -1,0 +1,7 @@
+app_name = "Texitech AI Sales Representative"
+app_environment = "development"
+api_prefix = "/api/v1"
+
+[cors]
+allowed_origins = []
+

@@ -1,0 +1,8 @@
+[retrieval]
+top_k = 5
+minimum_score = 0.72
+
+[chunking]
+target_tokens = 700
+overlap_tokens = 100
+

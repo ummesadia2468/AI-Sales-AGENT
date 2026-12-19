@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# Environment and private configuration
+.env
+.env.*
+!.env.example
+!.env.production.example
+*.pem
+*.key
+*.p12
+credentials.json
+service-account*.json
+
+# Runtime data and generated artefacts
+data/
+chroma/
+logs/
+*.db
+*.sqlite*
+*.log
+backups/
+
+# Node and frontend
+node_modules/
+dashboard/dist/
+dashboard/.vite/
+.env.production
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+

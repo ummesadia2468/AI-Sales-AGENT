@@ -1,0 +1,2 @@
+"""Product catalogue service package."""
+

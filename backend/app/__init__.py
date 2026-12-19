@@ -1,0 +1,2 @@
+"""Texitech FastAPI application package."""
+

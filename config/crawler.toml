@@ -1,0 +1,12 @@
+[texitech]
+start_url = "https://www.texitech.com/"
+max_pages = 100
+
+[tshop]
+start_url = "https://www.t-shop.com.pk/"
+max_pages = 100
+
+[policy]
+respect_robots_txt = true
+request_timeout_seconds = 20
+

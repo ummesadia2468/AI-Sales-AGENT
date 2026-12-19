@@ -1,0 +1,84 @@
+services:
+  - type: web
+    name: texitech-ai-sales-api
+    runtime: docker
+    plan: starter
+    region: frankfurt
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    dockerCommand: /bin/sh -c 'exec python -m uvicorn backend.app.main:app --host 0.0.0.0 --port ${PORT:-8000} --proxy-headers --forwarded-allow-ips=*'
+    autoDeploy: true
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_NAME
+        value: Texitech AI Sales Representative
+      - key: APP_VERSION
+        value: 1.0.0
+      - key: AI_PRIMARY_PROVIDER
+        value: gemini
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3-flash-preview
+      - key: GEMINI_BASE_URL
+        value: https://generativelanguage.googleapis.com
+      - key: GEMINI_TIMEOUT_SECONDS
+        value: "60"
+      - key: SUPABASE_URL
+        value: https://xdxvjopxrrcvpnmbeusa.supabase.co
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SUPABASE_JWT_SECRET
+        sync: false
+      - key: JWT_SECRET_KEY
+        sync: false
+      - key: CHAT_SESSION_SECRET
+        sync: false
+      - key: TEXITECH_INQUIRY_WEBHOOK_SECRET
+        sync: false
+      - key: ALLOWED_ORIGINS
+        value: https://www.texitech.com,https://texitech-ai-sales-dashboard.onrender.com
+      - key: CHROMA_PERSIST_DIRECTORY
+        value: /var/lib/texitech/chroma
+      - key: TEXITECH_INQUIRY_FORM_URL
+        value: https://www.texitech.com/ai-sale-agent/
+      - key: TEXITECH_INQUIRY_FORM_STAGING_URL
+        value: ""
+      - key: TEXITECH_INQUIRY_FORM_EMBED_SUPPORTED
+        value: "true"
+      - key: TEXITECH_SITE_URL
+        value: https://www.texitech.com/
+      - key: TSHOP_SITE_URL
+        value: https://www.t-shop.com.pk/
+      - key: CRAWLER_USER_AGENT
+        value: TexitechAISalesBot/0.1
+      - key: CRAWLER_REQUEST_TIMEOUT_SECONDS
+        value: "20"
+      - key: CRAWLER_MAX_PAGES
+        value: "100"
+    disk:
+      name: texitech-chroma
+      mountPath: /var/lib/texitech/chroma
+      sizeGB: 1
+
+  - type: static
+    name: texitech-ai-sales-dashboard
+    rootDir: dashboard
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    autoDeploy: true
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_SUPABASE_URL
+        value: https://xdxvjopxrrcvpnmbeusa.supabase.co
+      - key: VITE_SUPABASE_ANON_KEY
+        sync: false
+      - key: VITE_API_URL
+        value: https://texitech-ai-sales-api.onrender.com
